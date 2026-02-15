@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta tags for proper rendering and responsiveness -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Hub - Tasks & Habits Tracker</title>
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Alert Notifications Container -->
+    <div id="alertContainer" class="fixed top-4 right-4 z-50 space-y-3"></div>
+
+    <!-- Main Application Container -->
+    <div class="min-h-screen flex flex-col">
+        
+        <!-- Application Header -->
+        <header class="relative z-10 header-bg transition-colors duration-500 border-b nav-border">
+            <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 sm:py-8">
+                <h1 class="text-3xl sm:text-5xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Productivity Hub
+                </h1>
+                <p class="text-sm sm:text-lg mt-2 text-opacity-color">
+                    Track your goals and build lasting habits
+                </p>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="sticky top-0 z-20 nav-bg border-b nav-border transition-colors duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex gap-4 sm:gap-8">
+                    <!-- Tasks Tab Button -->
+                    <button id="tasksTab" class="nav-tab nav-tab-active px-4 sm:px-6 py-3 sm:py-4 font-semibold text-sm sm:text-base transition-all duration-300">
+                        📝 Tasks
+                    </button>
+                    <!-- Habits Tab Button -->
+                    <button id="habitsTab" class="nav-tab px-4 sm:px-6 py-3 sm:py-4 font-semibold text-sm sm:text-base transition-all duration-300">
+                        📈 Habits
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+                
+                <!-- TASKS VIEW -->
+                <div id="tasksView" class="content-view active">
+                    <!-- Two Container Layout: Tasks and Ideas -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+                        
+                        <!-- LEFT: TASK INPUT AND LIST CONTAINER -->
+                        <div class="lg:col-span-1 flex flex-col gap-6 sm:gap-8">
+                            <!-- Add Task Form -->
+                            <div class="task-card rounded-2xl p-4 sm:p-6 border-2 transition-all duration-300">
+                                <h2 class="text-xl sm:text-2xl font-bold mb-4 flex items-center gap-2 main-text-color">
+                                    <span>📋</span>
+                                    Add Task
+                                </h2>
+
+                                <div class="space-y-4">
+                                    <!-- Task Title Input -->
+                                    <div>
+                                        <label class="block text-xs sm:text-sm font-semibold mb-2 label-color">
+                                            Task Title <span class="text-red-500">*</span>
+                                        </label>
+                                        <input 
+                                            type="text" 
+                                            id="taskTitleInput" 
+                                            placeholder="What do you want to accomplish?" 
+                                            class="input-field w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg text-sm sm:text-base" 
+                                        />
+                                    </div>
+
+                                    <!-- Task Description Input -->
+                                    <div>
+                                        <label class="block text-xs sm:text-sm font-semibold mb-2 label-color">
+                                            Description <span class="text-red-500">*</span>
+                                        </label>
+                                        <textarea 
+                                            id="taskDescriptionInput" 
+                                            placeholder="Provide details about your task..." 
+                                            rows="2" 
+                                            class="input-field w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg text-sm sm:text-base resize-none"
+                                        ></textarea>
+                                    </div>
+
+                                    <!-- Task Deadline Input -->
+                                    <div>
+                                        <label class="block text-xs sm:text-sm font-semibold mb-2 label-color">
+                                            Deadline <span class="text-red-500">*</span>
+                                        </label>
+                                        <input 
+                                            type="datetime-local" 
+                                            id="taskDeadlineInput" 
+                                            class="input-field w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg text-sm sm:text-base" 
+                                        />
+                                    </div>
+
+                                    <!-- Add Task Button -->
+                                    <button 
+                                        id="addTaskButton" 
+                                        class="btn-primary w-full py-3 sm:py-4 rounded-lg text-sm sm:text-base font-bold hover:shadow-lg transition-all duration-300"
+                                    >
+                                        ➕ Add Task
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Tasks List Container -->
+                            <div class="flex-1">
+                                <h2 class="text-xl sm:text-2xl font-bold mb-4 flex items-center gap-2 main-text-color">
+                                    <span>📌</span>
+                                    Your Tasks
+                                </h2>
+                                <div id="tasksList" class="space-y-3 sm:space-y-4">
+                                    <div class="empty-state rounded-2xl p-8 sm:p-12 border-2 border-dashed text-center">
+                                        <p class="text-opacity-color text-sm sm:text-base">No tasks yet. Add one to get started! 🚀</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT: IDEAS CONTAINER (Hidden by default) -->
+                        <div id="ideasContainer" class="ideas-container hidden lg:col-span-1 flex flex-col gap-4">
+                            <!-- Ideas Header -->
+                            <div class="idea-card rounded-2xl p-4 sm:p-6 border-2 transition-all duration-300">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="flex-1">
+                                        <h2 class="text-xl sm:text-2xl font-bold flex items-center gap-2 main-text-color">
+                                            <span>💡</span>
+                                            Task Details
+                                        </h2>
+                                        <p id="selectedTaskTitleDisplay" class="text-sm sm:text-base font-semibold text-blue-500 mt-2"></p>
+                                    </div>
+                                    <button onclick="app.closeIdeasContainer()" class="text-2xl font-bold text-gray-500 hover:text-gray-700 transition-colors lg:hidden">
+                                        ✕
+                                    </button>
+                                </div>
+
+                                <!-- Task Info -->
+                                <div class="bg-opacity-color/10 rounded-lg p-3 sm:p-4 mb-4">
+                                    <p id="selectedTaskDescDisplay" class="text-xs sm:text-sm text-opacity-color"></p>
+                                </div>
+
+                                <!-- Ideas Textarea -->
+                                <div class="mb-4">
+                                    <label class="block text-xs sm:text-sm font-semibold mb-2 label-color">
+                                        📝 Ideas & Notes
+                                    </label>
+                                    <textarea 
+                                        id="taskIdeasTextarea" 
+                                        placeholder="Write down your ideas and notes for completing this task..." 
+                                        class="input-field w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg text-sm sm:text-base resize-none min-h-48"
+                                        oninput="app.autoSaveTaskIdeas()"
+                                        onblur="app.autoSaveTaskIdeas()"
+                                        onchange="app.autoSaveTaskIdeas()"
+                                    ></textarea>
+                                    <p class="text-xs mt-2 text-opacity-color">💾 Changes saved automatically</p>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="flex gap-2">
+                                    <button 
+                                        id="completeTaskBtn" 
+                                        onclick="app.toggleTaskCompletion()"
+                                        class="btn-primary flex-1 py-2 sm:py-3 rounded-lg text-sm sm:text-base font-bold hover:shadow-lg transition-all"
+                                    >
+                                        ✓ Complete
+                                    </button>
+                                    <button 
+                                        id="deleteTaskBtn" 
+                                        onclick="app.deleteSelectedTask()"
+                                        class="btn-danger flex-1 py-2 sm:py-3 rounded-lg text-sm sm:text-base font-bold hover:shadow-lg transition-all"
+                                    >
+                                        🗑️ Delete
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HABITS VIEW -->
+                <div id="habitsView" class="content-view hidden">
+                    <div class="space-y-6 sm:space-y-8">
+                        
+                        <!-- Habit Creation Form -->
+                        <div class="habit-card rounded-2xl p-4 sm:p-6 border-2 transition-all duration-300">
+                            <h2 class="text-xl sm:text-2xl font-bold mb-4 flex items-center gap-2 main-text-color">
+                                <span>🎯</span>
+                                Add Habit
+                            </h2>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <!-- Habit Name Input -->
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold mb-2 label-color">
+                                        Habit Name <span class="text-red-500">*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="habitNameInput" 
+                                        placeholder="e.g., Exercise, Read" 
+                                        class="input-field w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg text-sm sm:text-base" 
+                                    />
+                                </div>
+
+                                <!-- Target Value Input -->
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold mb-2 label-color">
+                                        Target Value <span class="text-red-500">*</span>
+                                    </label>
+                                    <input 
+                                        type="number" 
+                                        id="habitTargetInput" 
+                                        placeholder="e.g., 5" 
+                                        min="1" 
+                                        class="input-field w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg text-sm sm:text-base" 
+                                    />
+                                </div>
+
+                                <!-- Habit Unit Input -->
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold mb-2 label-color">
+                                        Unit <span class="text-red-500">*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="habitUnitInput" 
+                                        placeholder="km, m, pages, mins" 
+                                        class="input-field w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg text-sm sm:text-base" 
+                                    />
+                                </div>
+
+                                <!-- Add Habit Button -->
+                                <button 
+                                    id="addHabitButton" 
+                                    class="btn-primary rounded-lg text-sm sm:text-base font-bold py-2 sm:py-3 self-end hover:shadow-lg transition-all duration-300"
+                                >
+                                    ➕ Add
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Habits Grid -->
+                        <div id="habitsList" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                            <div class="empty-state rounded-2xl p-8 sm:p-12 border-2 border-dashed text-center md:col-span-2">
+                                <p class="text-opacity-color text-sm sm:text-base">No habits yet. Create one to start building better routines! 💪</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Animated Background Gradient Elements -->
+        <div class="fixed inset-0 pointer-events-none opacity-20 -z-10">
+            <div class="gradient-blob blob-1"></div>
+            <div class="gradient-blob blob-2"></div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <button id="themeToggleButton" class="theme-toggle-btn" title="Toggle dark/light theme">
+        <svg id="sunIcon" class="w-6 h-6 sm:w-8 sm:h-8 hidden" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l-2.12-2.12a1 1 0 00-1.414 1.414l2.12 2.12a1 1 0 001.414-1.414zM2.05 6.464a1 1 0 001.414-1.414L1.343 2.929a1 1 0 00-1.414 1.414l2.121 2.121z" clip-rule="evenodd" />
+        </svg>
+        <svg id="moonIcon" class="w-6 h-6 sm:w-8 sm:h-8" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+        </svg>
+    </button>
+
+    <!-- Main Application Script -->
+    <script src="script.js"></script>
+</body>
+</html>

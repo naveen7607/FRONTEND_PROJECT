@@ -1,0 +1,597 @@
+/* ============================================================
+   PRODUCTIVITY HUB - COMPLETE STYLESHEET
+   Two Separate Containers: Tasks and Ideas
+   ============================================================ */
+
+/* ============================================================
+   PART 1: CSS VARIABLES & THEME CONFIGURATION
+   ============================================================ */
+
+:root {
+  /* ---- LIGHT THEME COLORS ---- */
+  --bg-primary-light: #ffffff;
+  --bg-secondary-light: #f8fafc;
+  --bg-tertiary-light: #f1f5f9;
+  --text-primary-light: #0f172a;
+  --text-secondary-light: #475569;
+  --text-tertiary-light: #94a3b8;
+  --border-light: #e2e8f0;
+  --border-dark-light: #cbd5e1;
+
+  /* ---- DARK THEME COLORS ---- */
+  --bg-primary-dark: #0f172a;
+  --bg-secondary-dark: #1e293b;
+  --bg-tertiary-dark: #334155;
+  --text-primary-dark: #f1f5f9;
+  --text-secondary-dark: #cbd5e1;
+  --text-tertiary-dark: #94a3b8;
+  --border-dark: #334155;
+  --border-dark-dark: #475569;
+
+  /* ---- ACTIVE THEME (Default: Light) ---- */
+  --bg-primary: var(--bg-primary-light);
+  --bg-secondary: var(--bg-secondary-light);
+  --bg-tertiary: var(--bg-tertiary-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-tertiary: var(--text-tertiary-light);
+  --border: var(--border-light);
+  --border-dark: var(--border-dark-light);
+}
+
+/* ---- SWITCH TO DARK THEME ---- */
+html.dark {
+  --bg-primary: var(--bg-primary-dark);
+  --bg-secondary: var(--bg-secondary-dark);
+  --bg-tertiary: var(--bg-tertiary-dark);
+  --text-primary: var(--text-primary-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --text-tertiary: var(--text-tertiary-dark);
+  --border: var(--border-dark);
+  --border-dark: var(--border-dark-dark);
+}
+
+/* ============================================================
+   PART 2: BASE STYLES & RESET
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   PART 3: HEADER & NAVIGATION STYLES
+   ============================================================ */
+
+.header-bg {
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-bg {
+  background-color: var(--bg-primary);
+}
+
+.nav-border {
+  border-color: var(--border);
+}
+
+.nav-tab {
+  color: var(--text-secondary);
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.nav-tab:hover {
+  color: var(--text-primary);
+}
+
+.nav-tab-active {
+  color: #3b82f6;
+  border-bottom-color: #3b82f6;
+}
+
+/* ============================================================
+   PART 4: CARD & CONTAINER STYLES
+   ============================================================ */
+
+.task-card,
+.idea-card,
+.habit-card {
+  background-color: var(--bg-primary);
+  border-color: var(--border);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.task-card:hover,
+.idea-card:hover,
+.habit-card:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.15);
+  transform: translateY(-2px);
+}
+
+.empty-state {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-dark);
+  border-style: dashed;
+}
+
+/* Ideas Container - Hidden by default, shown when task selected */
+.ideas-container {
+  display: none;
+  animation: slideInRight 0.4s ease-out forwards;
+}
+
+.ideas-container.visible {
+  display: flex;
+}
+
+/* ============================================================
+   PART 5: INPUT FIELD STYLES
+   ============================================================ */
+
+.input-field {
+  background-color: var(--bg-tertiary);
+  border: 2px solid transparent;
+  color: var(--text-primary);
+  font-size: inherit;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+.input-field::placeholder {
+  color: var(--text-tertiary);
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background-color: var(--bg-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* ============================================================
+   PART 6: BUTTON STYLES
+   ============================================================ */
+
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: inherit;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: inherit;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+.btn-danger:active {
+  transform: translateY(0);
+}
+
+/* ============================================================
+   PART 7: TEXT COLOR UTILITIES
+   ============================================================ */
+
+.main-text-color {
+  color: var(--text-primary);
+}
+
+.text-opacity-color {
+  color: var(--text-secondary);
+}
+
+.label-color {
+  color: var(--text-secondary);
+}
+
+/* ============================================================
+   PART 8: TASK ITEM STYLES
+   ============================================================ */
+
+.task-item {
+  background-color: var(--bg-primary);
+  border: 2px solid var(--border);
+  border-left: 4px solid #3b82f6;
+  padding: 1rem;
+  border-radius: 0.875rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideInLeft 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.task-item:hover {
+  box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.2);
+  transform: translateX(4px);
+  border-left-color: #8b5cf6;
+  border-color: #3b82f6;
+}
+
+.task-item.selected {
+  border-color: #8b5cf6;
+  background-color: var(--bg-secondary);
+  box-shadow: 0 15px 35px -5px rgba(139, 92, 246, 0.2);
+}
+
+/* Urgent Task Styling */
+.task-item.urgent {
+  border: 2px solid #ef4444 !important;
+  border-left: 4px solid #ef4444 !important;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(249, 115, 22, 0.08));
+  animation: pulse-urgent 1.5s ease-in-out infinite, slideInLeft 0.5s ease-out forwards;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+  opacity: 1 !important;
+  display: block !important;
+  visibility: visible !important;
+}
+
+/* Completed Task Styling */
+.task-item.completed {
+  opacity: 0.6;
+  border-left-color: #22c55e;
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: var(--text-tertiary);
+}
+
+.task-title {
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   PART 9: HABIT ITEM STYLES
+   ============================================================ */
+
+.habit-item {
+  background-color: var(--bg-primary);
+  border: 2px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  animation: slideInUp 0.5s ease-out forwards;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.habit-item:hover {
+  border-color: #8b5cf6;
+  box-shadow: 0 15px 35px -5px rgba(139, 92, 246, 0.2);
+  transform: translateY(-4px);
+}
+
+/* ============================================================
+   PART 10: THEME TOGGLE BUTTON
+   ============================================================ */
+
+.theme-toggle-btn {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  border: 4px solid #facc15;
+  background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 20px rgba(250, 204, 21, 0.4);
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 60;
+  animation: float 3s ease-in-out infinite;
+}
+
+.theme-toggle-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 30px rgba(250, 204, 21, 0.6);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+html.dark .theme-toggle-btn {
+  border-color: #1e40af;
+  background: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+}
+
+html.dark .theme-toggle-btn:hover {
+  box-shadow: 0 12px 30px rgba(59, 130, 246, 0.6);
+}
+
+/* ============================================================
+   PART 11: ALERT & NOTIFICATION STYLES
+   ============================================================ */
+
+.alert {
+  background-color: var(--bg-primary);
+  border-left: 4px solid #ef4444;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.2);
+  animation: slideInRight 0.4s ease;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 400px;
+  color: var(--text-primary);
+}
+
+.alert.urgent {
+  border-left-color: #ef4444;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(249, 115, 22, 0.1));
+  animation: alert-pulse 2s ease-in-out infinite;
+  border: 2px solid #ef4444;
+}
+
+/* ============================================================
+   PART 12: CHART CONTAINER STYLES
+   ============================================================ */
+
+.chart-container {
+  background-color: var(--bg-secondary);
+  border-radius: 0.875rem;
+  padding: 1.5rem;
+  border: 2px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.chart-container canvas {
+  max-height: 250px;
+}
+
+/* ============================================================
+   PART 13: GRADIENT BLOB ANIMATIONS
+   ============================================================ */
+
+.gradient-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+  animation: blob-float 8s ease-in-out infinite;
+}
+
+.blob-1 {
+  width: 400px;
+  height: 400px;
+  top: 10%;
+  right: 10%;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+}
+
+.blob-2 {
+  width: 400px;
+  height: 400px;
+  bottom: 10%;
+  left: 10%;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  animation-delay: 2s;
+}
+
+/* ============================================================
+   PART 14: ANIMATIONS & KEYFRAMES
+   ============================================================ */
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes blob-float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+@keyframes pulse-urgent {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+  }
+}
+
+@keyframes alert-pulse {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-5px);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* ============================================================
+   PART 15: SCROLLBAR STYLING
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-tertiary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* ============================================================
+   PART 16: UTILITY CLASSES
+   ============================================================ */
+
+.content-view {
+  display: none;
+}
+
+.content-view.active {
+  display: block;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ============================================================
+   PART 17: RESPONSIVE ADJUSTMENTS
+   ============================================================ */
+
+/* Mobile - Stack containers vertically */
+@media (max-width: 1024px) {
+  .ideas-container.visible {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 80vh;
+    border-radius: 1.5rem 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 50;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  .ideas-container.visible .idea-card {
+    border-radius: 1.5rem 1.5rem 0 0;
+  }
+}
+
+/* Tablet - Show ideas container on right */
+@media (min-width: 1024px) {
+  .ideas-container {
+    display: none;
+  }
+
+  .ideas-container.visible {
+    display: flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .theme-toggle-btn {
+    width: 3rem;
+    height: 3rem;
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .theme-toggle-btn svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
